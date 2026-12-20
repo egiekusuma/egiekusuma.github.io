@@ -19,6 +19,7 @@
 (function(){var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
 if(l!=='id'&&l!=='en')l=(navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en';
+try{if(localStorage.getItem('compact')==='1')d.classList.add('compact')}catch(e){}
 d.setAttribute('data-theme',t);d.setAttribute('lang',l);
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#07080d':'#f6f7fb'})();
 </script>
@@ -34,7 +35,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Egi Rahmadi Kusuma"><svg viewBox="0 0 64 64" width="26" height="26"><path d="M32 6l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6aa5ff"/><stop offset="1" stop-color="#a77bff"/></linearGradient></defs></svg><span>Egi R. Kusuma</span></a>
     <nav class="links" id="links" aria-label="Menu utama">
-      <a href="#ai" data-i="n_ai"></a><a href="#impact" data-i="n_imp"></a><a href="#fit" data-i="n_fit"></a><a href="#experience" data-i="n_exp"></a><a href="#contact" data-i="n_con"></a>
+      <a href="#experience" data-i="n_exp"></a><a href="#impact" data-i="n_imp"></a><a href="#ai" data-i="n_ai"></a><a href="#fit" data-i="n_fit"></a><a href="#contact" data-i="n_con"></a><button class="cmp" id="cmpBtn" type="button" aria-pressed="false"></button>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div>
@@ -50,6 +51,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
 
 <!-- HERO -->
 <section class="hero" data-scene="hero">
+  <span class="eyebrow cvl" data-i="h_cv"></span>
   <span class="badge"><i class="pulse"></i><span data-i="h_badge"></span></span>
   <h1><span data-i="h_t1"></span><br><span class="grad" data-i="h_t2"></span> <span data-i="h_t3"></span></h1>
   <p class="lead" data-i="h_sub"></p>
@@ -64,6 +66,26 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
     <div><b data-count="50" data-pre="−" data-suf="%">0</b><span data-i="s3"></span></div>
     <div><b data-count="3">0</b><span data-i="s4"></span></div>
   </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="sec" data-scene="cap">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_sum"></span><h2 data-i="sum_h"></h2></div>
+  <div class="card sumc rv"><p id="sumTxt"></p>
+    <dl class="facts"><div><dt data-i="sum_goal"></dt><dd data-i="sum_goal_v"></dd></div><div><dt data-i="sum_now"></dt><dd data-i="sum_now_v"></dd></div><div><dt data-i="sum_exp"></dt><dd data-i="sum_exp_v"></dd></div></dl>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec" data-scene="exp">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_exp"></span><h2 data-i="e_h"></h2><p data-i="e_p"></p></div>
+  <div class="tl" id="tl"></div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="sec" data-scene="imp">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_imp"></span><h2 data-i="i_h"></h2><p data-i="i_p"></p></div>
+  <div class="cases" id="cases"></div>
 </section>
 
 <!-- AI -->
@@ -83,10 +105,10 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
   </div>
 </section>
 
-<!-- IMPACT -->
-<section id="impact" class="sec" data-scene="imp">
-  <div class="sec-h rv"><span class="eyebrow" data-i="n_imp"></span><h2 data-i="i_h"></h2><p data-i="i_p"></p></div>
-  <div class="cases" id="cases"></div>
+<!-- STACK -->
+<section id="stack" class="sec" data-scene="stack">
+  <div class="sec-h rv"><span class="eyebrow">Stack</span><h2 data-i="k_h"></h2></div>
+  <div class="stack" id="stackBox"></div>
 </section>
 
 <!-- CAPABILITIES -->
@@ -121,23 +143,10 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
   </div>
 </section>
 
-
-<!-- STACK -->
-<section id="stack" class="sec" data-scene="stack">
-  <div class="sec-h rv"><span class="eyebrow">Stack</span><h2 data-i="k_h"></h2></div>
-  <div class="stack" id="stackBox"></div>
-</section>
-
 <!-- FIT -->
 <section id="fit" class="sec" data-scene="fit">
   <div class="sec-h rv"><span class="eyebrow" data-i="n_fit"></span><h2 data-i="f_h"></h2><p data-i="f_p"></p></div>
   <div class="fit" id="fitBox"></div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="sec" data-scene="exp">
-  <div class="sec-h rv"><span class="eyebrow" data-i="n_exp"></span><h2 data-i="e_h"></h2><p data-i="e_p"></p></div>
-  <div class="tl" id="tl"></div>
 </section>
 
 <!-- EDUCATION -->
@@ -167,6 +176,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
     </div>
   </div>
 </section>
+
 </div>
 
 <!-- PANGGUNG VISUAL (kanan, sticky) -->

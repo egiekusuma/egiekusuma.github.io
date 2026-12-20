@@ -230,7 +230,7 @@ body{font-size:16px}
 
 /* ===== v2: layout kiri + panggung visual kanan ===== */
 .layout{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);column-gap:80px;align-items:start}
-.col{min-width:0;text-align:left}
+.col{min-width:0;text-align:left;will-change:transform}
 .hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100vh - 68px);padding:40px 0 20px;grid-template-columns:none;gap:0}
 h1{font-size:clamp(2.3rem,4vw,3.6rem);margin:22px 0}
 .hero .stats{margin-top:44px;width:100%}
@@ -238,7 +238,7 @@ h1{font-size:clamp(2.3rem,4vw,3.6rem);margin:22px 0}
 .sec{padding-top:96px}
 .sec-h{margin-bottom:36px}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.cglow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--a) 24%,transparent),color-mix(in srgb,var(--b) 10%,transparent) 45%,transparent 70%);will-change:transform}
+.cglow{position:fixed;left:0;top:0;width:920px;height:920px;margin:-460px 0 0 -460px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--a) 24%,transparent),color-mix(in srgb,var(--b) 10%,transparent) 45%,transparent 70%);will-change:transform}
 body.live .cglow{opacity:1}
 @media (hover:none){.cglow{display:none}}
 
@@ -384,3 +384,38 @@ h2{font-size:clamp(1.65rem,7.4vw,2rem)}
 .o3{width:260px;height:260px;left:10%;top:62%}
 [data-theme=dark]{--orb:.34}
 }
+
+/* v5: arah CV — hero lugas, ringkasan, mode ringkas */
+.cvl{display:block;margin:0 0 14px}
+.hero .chip{animation:none}
+.hero h1 .grad{display:inline-block;font-size:.5em;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+.sumc{padding:28px 30px}
+.sumc>p{color:var(--ink2);font-size:1.04rem;line-height:1.7;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding-top:20px;border-top:1px solid var(--line)}
+.facts dt{font:500 .7rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.facts dd{margin:0;font-weight:600;font-size:.92rem;color:var(--ink)}
+.links .cmp{border:1px solid var(--line2);background:var(--card);color:var(--ink2);font:600 .78rem "Plus Jakarta Sans",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s;margin-left:6px;white-space:nowrap}
+.links .cmp:hover,.links .cmp[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* AI: daftar ringkas, bukan kartu-kartu besar */
+.wf{gap:0}
+.wf li.card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 4px;backdrop-filter:none}
+.wf li.card:last-child{border-bottom:1px solid var(--line)}
+.wf .num{width:30px;height:30px;border-radius:9px;font-size:.75rem}
+.wf p{color:var(--mute)}
+.proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.proof .card{padding:16px 16px}.proof h3{font-size:.95rem}.proof p{font-size:.84rem}
+@media (max-width:640px){.facts{grid-template-columns:1fr}.proof{grid-template-columns:1fr}.sumc{padding:22px 20px}}
+@media (max-width:980px){.links .cmp{margin:10px 0 0;align-self:flex-start}}
+/* mode ringkas: hanya isi CV, tanpa efek */
+html.compact .bg,html.compact canvas#fx,html.compact .cglow,html.compact aside.stage,html.compact .m-vis{display:none!important}
+html.compact .layout{display:block}
+html.compact .col{max-width:760px;margin:0 auto}
+html.compact #ai,html.compact #capabilities,html.compact #fit,html.compact .hero .stats,html.compact .hero .btns .t,html.compact .hero .badge{display:none}
+html.compact .hero{min-height:0;padding:36px 0 8px}
+html.compact .sec{padding-top:56px}
+html.compact .rv{opacity:1;transform:none}
+html.compact .job .body{grid-template-rows:1fr}
+html.compact .job .chev{display:none}
+html.compact .job>button{cursor:default}
+@media (max-width:640px){.cvl{letter-spacing:.06em;font-size:.68rem}}
+html.compact .links a[href="#ai"],html.compact .links a[href="#fit"]{display:none}

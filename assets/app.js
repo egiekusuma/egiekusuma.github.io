@@ -46,6 +46,15 @@
     var j = b.parentNode, o = j.classList.toggle('open'); b.setAttribute('aria-expanded', o);
   });
 
+  /* ---------- tampilan ringkas ---------- */
+  var cmpBtn = $('#cmpBtn');
+  function isCmp() { return root.classList.contains('compact'); }
+  function cmpLabel() { cmpBtn.textContent = isCmp() ? T[lang].n_full : T[lang].n_cmp; cmpBtn.setAttribute('aria-pressed', isCmp()); }
+  cmpBtn.addEventListener('click', function () {
+    root.classList.toggle('compact'); try { localStorage.setItem('compact', isCmp() ? '1' : '0'); } catch (e) {}
+    cmpLabel(); scrollTo(0, 0); links.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  });
+
   /* ---------- bahasa ---------- */
   function applyLang(l, save) {
     lang = l; root.setAttribute('lang', l);
@@ -56,6 +65,7 @@
     var li = $('#liBtn'); if (CFG.linkedin) { li.href = CFG.linkedin; li.hidden = false; } else li.hidden = true;
     document.title = 'Egi Rahmadi Kusuma | AI Engineer & Vibe Coding Specialist';
     renderCases(); renderJobs(); renderStack(); renderFit();
+    $('#sumTxt').textContent = D.summary[l]; cmpLabel();
     if (typeof setScene === 'function') setScene(curScene);
     if (save) { try { localStorage.setItem('lang', l); } catch (e) {} startTerm(); }
   }
@@ -145,7 +155,7 @@
   $$('main section[data-scene]').forEach(function (s) { sco.observe(s); });
 
   /* ---------- efek cursor: grid titik "gravitasi" (CFG.fx = 'grid' | 'net') ---------- */
-  var cv = $('#fx'), cg = $('#cglow'), fx = cv.getContext('2d'), W, H, P = [], G = [], m = { x: -999, y: -999, on: false }, gl = { x: 0, y: 0 }, mode = CFG.fx || 'grid', cA = '#6aa5ff', cB = '#a77bff', cI = '#fff', cT = 0;
+  var cv = $('#fx'), cg = $('#cglow'), fx = cv.getContext('2d'), W, H, P = [], G = [], m = { x: -999, y: -999, on: false, sp: 0 }, gl = { x: 0, y: 0 }, mode = CFG.fx || 'grid', cA = '#6aa5ff', cB = '#a77bff', cI = '#fff', cT = 0;
   function fit() {
     var D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; fx.setTransform(D, 0, 0, D, 0, 0);
     var i, j, n;
@@ -155,17 +165,35 @@
       for (i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.5 + .6 }); }
   }
   function colors() { var cs = getComputedStyle(root); cA = cs.getPropertyValue('--a').trim() || cA; cB = cs.getPropertyValue('--b').trim() || cB; cI = cs.getPropertyValue('--ink').trim() || cI; }
+  var sv = 0, lastY = scrollY, rip = [], mob = matchMedia('(max-width: 980px)'), col = $('.col');
   function drawGrid() {
-    var R = W < 700 ? 110 : 150, light = root.getAttribute('data-theme') === 'light', base = light ? .13 : .16;
-    for (var i = 0; i < G.length; i++) {
-      var p = G[i], dx = p.x - m.x, dy = p.y - m.y, d = Math.sqrt(dx * dx + dy * dy), near = 0;
-      if (m.on && d < R) { near = 1 - d / R; var f = near * near * 6.5; if (d > .5) { p.vx += dx / d * f * .35; p.vy += dy / d * f * .35; } }
+    var sm = W < 700, R = (sm ? 190 : 300) + Math.min(m.sp, 60) * (sm ? 1.5 : 2.2), light = root.getAttribute('data-theme') === 'light', base = light ? .13 : .16, i, p, k2, w;
+    for (i = 0; i < G.length; i++) {
+      p = G[i]; var dx = p.x - m.x, dy = p.y - m.y, d = Math.sqrt(dx * dx + dy * dy), near = 0;
+      if (m.on && d < R) { near = 1 - d / R; var f = near * near * (sm ? 5.5 : 7); if (d > .5) { p.vx += dx / d * f * .35; p.vy += dy / d * f * .35; } }
+      /* riak dari klik / ketukan */
+      for (k2 = 0; k2 < rip.length; k2++) { var r = rip[k2], rd = Math.abs(Math.sqrt((p.hx - r.x) * (p.hx - r.x) + (p.hy - r.y) * (p.hy - r.y)) - r.r);
+        if (rd < 46) { var rf = (1 - rd / 46) * r.a * 2.2, ex = p.hx - r.x, ey = p.hy - r.y, ed = Math.sqrt(ex * ex + ey * ey) || 1; p.vx += ex / ed * rf; p.vy += ey / ed * rf; near = Math.max(near, (1 - rd / 46) * r.a); } }
+      /* tarikan saat scroll: titik ikut tertarik searah scroll, paling kuat di tengah layar */
+      if (sv > .3 || sv < -.3) { w = .35 + .65 * Math.sin(Math.PI * Math.min(1, Math.max(0, p.hx / W))); p.vy -= sv * .22 * w; p.vx += sv * .05 * w * (p.hx / W - .5); }
       p.vx += (p.hx - p.x) * .07; p.vy += (p.hy - p.y) * .07; p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy;
       var disp = Math.min(1, (Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy)) / 14), k = Math.max(near, disp * .8);
       fx.globalAlpha = base + k * .8; fx.fillStyle = k > .08 ? ((p.hx + p.hy) / (W + H) > .5 ? cB : cA) : cI;
+      if (disp > .35 && Math.abs(sv) > 4) { fx.strokeStyle = fx.fillStyle; fx.lineWidth = 1 + k; fx.beginPath(); fx.moveTo(p.hx, p.hy); fx.lineTo(p.x, p.y); fx.globalAlpha = (base + k * .5) * .6; fx.stroke(); fx.globalAlpha = base + k * .8; }
       fx.beginPath(); fx.arc(p.x, p.y, 1 + k * 2.1, 0, 6.283); fx.fill();
     }
+    for (k2 = rip.length - 1; k2 >= 0; k2--) { rip[k2].r += 11; rip[k2].a *= .965; if (rip[k2].a < .04) rip.splice(k2, 1); }
     fx.globalAlpha = 1;
+  }
+  /* kain: konten ikut melengkung tipis saat di-scroll (terutama di HP) */
+  function warp() {
+    var dy = scrollY - lastY; lastY = scrollY; sv += (Math.max(-90, Math.min(90, dy)) - sv) * .18;
+    if (!col) return;
+    var a = mob.matches ? .05 : .018, k = Math.max(-2.6, Math.min(2.6, sv * a));
+    if (Math.abs(k) < .02) { if (col.style.transform) { col.style.transform = ''; col.style.transition = 'transform .25s'; } return; }
+    col.style.transition = 'none';
+    col.style.transformOrigin = '50% ' + (scrollY + innerHeight / 2) + 'px';
+    col.style.transform = 'skewY(' + (k * .8).toFixed(3) + 'deg) scaleY(' + (1 + Math.abs(k) * .004).toFixed(4) + ')';
   }
   function drawNet() {
     for (var i = 0; i < P.length; i++) {
@@ -181,15 +209,18 @@
   }
   function frame(t) {
     if (t - cT > 400) { colors(); cT = t; }
+    if (isCmp()) { if (!m.off) { fx.clearRect(0, 0, W, H); if (col) col.style.transform = ''; m.off = 1; } requestAnimationFrame(frame); return; } m.off = 0;
+    m.sp *= .92; warp();
     fx.clearRect(0, 0, W, H); if (mode === 'grid') drawGrid(); else drawNet();
     gl.x += (m.x - gl.x) * .1; gl.y += (m.y - gl.y) * .1; cg.style.transform = 'translate(' + gl.x + 'px,' + gl.y + 'px)';
     requestAnimationFrame(frame);
   }
   colors(); fit(); addEventListener('resize', fit);
   if (!RM) {
-    addEventListener('pointermove', function (e) { m.x = e.clientX; m.y = e.clientY; m.on = true; document.body.classList.add('live'); });
+    addEventListener('pointermove', function (e) { m.sp = Math.min(90, m.sp + Math.hypot(e.clientX - m.x, e.clientY - m.y) * .08); m.x = e.clientX; m.y = e.clientY; m.on = true; document.body.classList.add('live'); });
     document.addEventListener('pointerleave', function () { m.on = false; document.body.classList.remove('live'); });
-    addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { m.on = false; document.body.classList.remove('live'); } });
+    addEventListener('pointerdown', function (e) { m.x = e.clientX; m.y = e.clientY; m.on = true; rip.push({ x: e.clientX, y: e.clientY, r: 10, a: 1 }); if (rip.length > 4) rip.shift(); });
+    addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') setTimeout(function () { m.on = false; document.body.classList.remove('live'); }, 450); });
     requestAnimationFrame(frame);
   } else if (mode === 'grid') drawGrid();
 
