@@ -14,8 +14,13 @@ body{margin:0;font:400 9.6pt/1.42 Arial,Helvetica,"Segoe UI",sans-serif;color:#1
 @media screen{.doc{box-shadow:0 8px 30px rgba(20,30,70,.15)}}
 h1{margin:0;font-size:24pt;font-weight:700;line-height:1.1;color:#111}
 .title{margin-top:3px;font-size:12pt;color:#2b4a7a}
+.head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+.qr{width:21mm;text-align:center;font-size:6.6pt;color:#555;line-height:1.25}
+.qr img{display:block;width:19mm;height:19mm;margin:0 auto 2px}
 .now{margin-top:2px;font-size:9.6pt;color:#444}
 .contact{margin-top:8px;font-size:9.4pt;color:#444}
+.contact span{white-space:nowrap}
+.jh,.co{break-after:avoid}
 .contact span+span::before{content:"|";margin:0 8px;color:#bbb}
 h2{margin:13px 0 5px;padding-bottom:3px;border-bottom:1px solid #cfd4de;font-size:9.6pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#2b4a7a;break-after:avoid}
 p{margin:0}
@@ -34,10 +39,15 @@ li{margin:1.5px 0;padding-left:2px}
 </head>
 <body>
 <div class="doc">
-  <h1 id="name"></h1>
-  <div class="title" id="role"></div>
-  <div class="now" id="now"></div>
-  <div class="contact" id="contact"></div>
+  <div class="head">
+    <div>
+      <h1 id="name"></h1>
+      <div class="title" id="role"></div>
+      <div class="now" id="now"></div>
+      <div class="contact" id="contact"></div>
+    </div>
+    <div class="qr"><img src="../assets/qr.svg" alt="QR"><span id="qrt"></span></div>
+  </div>
 
   <h2 id="h_sum"></h2><p id="sum"></p>
   <h2 id="h_sk"></h2><div class="sk" id="sk"></div>
@@ -52,14 +62,14 @@ li{margin:1.5px 0;padding-left:2px}
 (function(){
   var L=new URLSearchParams(location.search).get('lang')==='en'?'en':'id',t=T[L],$=function(i){return document.getElementById(i)};
   document.documentElement.lang=L;
-  var X={id:{sum:"Ringkasan",pr:"Proyek Terpilih",exp:"Pengalaman Kerja",sk:"Keahlian Teknis",edu:"Pendidikan",oth:"Informasi Tambahan"},
-         en:{sum:"Summary",pr:"Selected Projects",exp:"Work Experience",sk:"Technical Skills",edu:"Education",oth:"Additional Information"}}[L];
+  var X={id:{sum:"Ringkasan",pr:"Proyek Terpilih",exp:"Pengalaman Kerja",sk:"Keahlian Teknis",edu:"Pendidikan",oth:"Informasi Tambahan",qr:"Pindai untuk membuka website"},
+         en:{sum:"Summary",pr:"Selected Projects",exp:"Work Experience",sk:"Technical Skills",edu:"Education",oth:"Additional Information",qr:"Scan to open the website"}}[L];
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-  $('name').textContent=CFG.name; $('role').textContent=D.title[L]; $('now').textContent=D.current[L];
+  $('name').textContent=CFG.name; $('role').textContent=D.title[L]; $('now').textContent=D.current[L]; $('qrt').textContent=X.qr;
   var c=[CFG.email,CFG.waShow];
   if(CFG.linkedin)c.push(CFG.linkedin.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''));
   c.push(CFG.siteShow,CFG.loc[L]);
-  $('contact').innerHTML=c.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
+  $('contact').innerHTML=c.map(function(x){return '<span>'+esc(x)+'</span>'}).join(' ');
   $('h_sum').textContent=X.sum; $('sum').textContent=D.summary[L];
   $('h_pr').textContent=X.pr;
   $('pr').innerHTML=D.impact.map(function(p){return '<div class="job"><div class="jh"><b>'+esc(p.t[L])+'</b><time>'+p.tags.join(' · ')+'</time></div><ul><li>'+esc(p.b[L])+'.</li><li>'+esc(p.r[L])+'.</li></ul></div>'}).join('');
