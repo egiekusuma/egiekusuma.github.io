@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07080d">
-<title>Egi Rahmadi Kusuma | Head of Engineer</title>
-<meta name="description" content="Egi Rahmadi Kusuma, Head of Engineer. Memimpin tim engineering dan membangun sistem produksi digital dengan kode dan AI di manufaktur sheet metal dan panel listrik.">
-<meta property="og:title" content="Egi Rahmadi Kusuma | Head of Engineer">
-<meta property="og:description" content="Engineer yang membangun sistem produksi dengan kode dan AI. 10+ tahun di manufaktur sheet metal dan panel listrik.">
+<title>Egi Rahmadi Kusuma | AI Engineer &amp; Vibe Coding Specialist</title>
+<meta name="description" content="Egi Rahmadi Kusuma: AI Engineer &amp; Vibe Coding Specialist. Membangun aplikasi nyata dengan AI coding agent (Claude Code, Antigravity, Codex), dengan latar 10+ tahun engineering manufaktur.">
+<meta property="og:title" content="Egi Rahmadi Kusuma | AI Engineer &amp; Vibe Coding Specialist">
+<meta property="og:description" content="Membangun aplikasi nyata dengan AI agent, dari ide sampai dipakai. 10+ tahun engineering manufaktur.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://egiekusuma.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080d'/%3E%3Cpath d='M32 9l7 16 16 7-16 7-7 16-7-16-16-7 16-7z' fill='%238ab4ff'/%3E%3C/svg%3E">
@@ -26,13 +26,15 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="grid"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cglow" id="cglow" aria-hidden="true"></div>
 <div class="progress" id="prog"></div>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Egi Rahmadi Kusuma"><svg viewBox="0 0 64 64" width="26" height="26"><path d="M32 6l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6aa5ff"/><stop offset="1" stop-color="#a77bff"/></linearGradient></defs></svg><span>Egi R. Kusuma</span></a>
     <nav class="links" id="links" aria-label="Menu utama">
-      <a href="#capabilities" data-i="n_cap"></a><a href="#impact" data-i="n_imp"></a><a href="#experience" data-i="n_exp"></a><a href="#fit" data-i="n_fit"></a><a href="#contact" data-i="n_con"></a>
+      <a href="#ai" data-i="n_ai"></a><a href="#impact" data-i="n_imp"></a><a href="#fit" data-i="n_fit"></a><a href="#experience" data-i="n_exp"></a><a href="#contact" data-i="n_con"></a>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div>
@@ -43,56 +45,63 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
   </div>
 </header>
 
-<main id="top">
+<main id="top" class="layout wrap">
+<div class="col">
+
 <!-- HERO -->
-<section class="hero wrap">
-  <div class="hero-l">
-    <span class="badge"><i class="pulse"></i><span data-i="h_badge"></span></span>
-    <h1><span data-i="h_t1"></span><br><span class="grad" data-i="h_t2"></span> <span data-i="h_t3"></span></h1>
-    <p class="lead" data-i="h_sub"></p>
-    <div class="btns">
-      <a class="btn p" href="cv/CV_Egi_Rahmadi_Kusuma_ID.pdf" data-cv download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span data-i="h_cta1"></span></a>
-      <a class="btn g" href="#contact" data-i="h_cta2"></a>
-      <a class="btn t" href="#impact"><span data-i="h_cta3"></span> &rarr;</a>
-    </div>
+<section class="hero" data-scene="hero">
+  <span class="badge"><i class="pulse"></i><span data-i="h_badge"></span></span>
+  <h1><span data-i="h_t1"></span><br><span class="grad" data-i="h_t2"></span> <span data-i="h_t3"></span></h1>
+  <p class="lead" data-i="h_sub"></p>
+  <div class="btns">
+    <a class="btn p" href="cv/CV_Egi_Rahmadi_Kusuma_ID.pdf" data-cv download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span data-i="h_cta1"></span></a>
+    <a class="btn g" href="#contact" data-i="h_cta2"></a>
+    <a class="btn t" href="#ai"><span data-i="h_cta3"></span> &rarr;</a>
   </div>
-  <div class="hero-r" aria-hidden="true">
-    <div class="term" id="term">
-      <div class="term-bar"><i></i><i></i><i></i><span>~/produksi</span></div>
-      <pre id="termBody"></pre>
-    </div>
-    <div class="chip c1"><b>−50%</b><span data-i="f_a"></span></div>
-    <div class="chip c2"><b>6</b><span data-i="f_b"></span></div>
-    <div class="chip c3"><b>3</b><span data-i="f_c"></span></div>
+  <div class="stats rv">
+    <div><b data-count="10" data-suf="+">0</b><span data-i="s1"></span></div>
+    <div><b data-count="3">0</b><span data-i="s2"></span></div>
+    <div><b data-count="50" data-pre="−" data-suf="%">0</b><span data-i="s3"></span></div>
+    <div><b data-count="3">0</b><span data-i="s4"></span></div>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats wrap rv">
-  <div><b data-count="10" data-suf="+">0</b><span data-i="s1"></span></div>
-  <div><b data-count="6">0</b><span data-i="s2"></span></div>
-  <div><b data-count="50" data-pre="−" data-suf="%">0</b><span data-i="s3"></span></div>
-  <div><b data-count="8">0</b><span data-i="s4"></span></div>
+<!-- AI -->
+<section id="ai" class="sec" data-scene="ai">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_ai"></span><h2 data-i="ai_h"></h2><p data-i="ai_p"></p></div>
+  <ol class="wf">
+    <li class="card rv"><span class="num">01</span><div><h3 data-i="wf1"></h3><p data-i="wd1"></p></div></li>
+    <li class="card rv"><span class="num">02</span><div><h3 data-i="wf2"></h3><p data-i="wd2"></p></div></li>
+    <li class="card rv"><span class="num">03</span><div><h3 data-i="wf3"></h3><p data-i="wd3"></p></div></li>
+    <li class="card rv"><span class="num">04</span><div><h3 data-i="wf4"></h3><p data-i="wd4"></p></div></li>
+    <li class="card rv"><span class="num">05</span><div><h3 data-i="wf5"></h3><p data-i="wd5"></p></div></li>
+  </ol>
+  <div class="proof">
+    <article class="card rv"><h3 data-i="p1_t"></h3><p data-i="p1_d"></p></article>
+    <article class="card rv"><h3 data-i="p2_t"></h3><p data-i="p2_d"></p></article>
+    <article class="card rv"><h3 data-i="p3_t"></h3><p data-i="p3_d"></p><a class="lnk" href="https://github.com/egiekusuma/egiekusuma.github.io" target="_blank" rel="noopener"><span data-i="p3_link"></span> &rarr;</a></article>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="sec" data-scene="imp">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_imp"></span><h2 data-i="i_h"></h2><p data-i="i_p"></p></div>
+  <div class="cases" id="cases"></div>
 </section>
 
 <!-- CAPABILITIES -->
-<section id="capabilities" class="sec wrap">
+<section id="capabilities" class="sec" data-scene="cap">
   <div class="sec-h rv"><span class="eyebrow" data-i="n_cap"></span><h2 data-i="c_h"></h2><p data-i="c_p"></p></div>
   <div class="bento">
     <article class="card b-lg rv">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
-      <h3 data-i="c1_t"></h3><p data-i="c1_d"></p>
-      <ul class="tags"><li data-i="c1_a"></li><li data-i="c1_b"></li><li data-i="c1_c"></li></ul>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+      <h3 data-i="c3_t"></h3><p data-i="c3_d"></p>
+      <ul class="tags"><li>Claude Code</li><li>Antigravity IDE</li><li>OpenAI Codex</li><li>Prompt Engineering</li><li>Workflow Orchestration</li></ul>
     </article>
     <article class="card b-md rv">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
       <h3 data-i="c2_t"></h3><p data-i="c2_d"></p>
       <div class="mini-chart"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:92%"></i></div>
-    </article>
-    <article class="card b-md rv">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
-      <h3 data-i="c3_t"></h3><p data-i="c3_d"></p>
-      <ul class="tags"><li>Claude Code</li><li>Antigravity</li><li>Codex</li></ul>
     </article>
     <article class="card b-md rv">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></div>
@@ -104,35 +113,35 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
       <h3 data-i="c5_t"></h3><p data-i="c5_d"></p>
       <ul class="tags"><li>MV/LV</li><li>PLC</li><li>MCC</li></ul>
     </article>
+    <article class="card b-md rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+      <h3 data-i="c1_t"></h3><p data-i="c1_d"></p>
+      <ul class="tags"><li data-i="c1_a"></li><li data-i="c1_b"></li><li data-i="c1_c"></li></ul>
+    </article>
   </div>
 </section>
 
-<!-- IMPACT -->
-<section id="impact" class="sec wrap">
-  <div class="sec-h rv"><span class="eyebrow" data-i="n_imp"></span><h2 data-i="i_h"></h2><p data-i="i_p"></p></div>
-  <div class="cases" id="cases"></div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="sec wrap">
-  <div class="sec-h rv"><span class="eyebrow" data-i="n_exp"></span><h2 data-i="e_h"></h2><p data-i="e_p"></p></div>
-  <div class="tl" id="tl"></div>
-</section>
 
 <!-- STACK -->
-<section id="stack" class="sec wrap">
+<section id="stack" class="sec" data-scene="stack">
   <div class="sec-h rv"><span class="eyebrow">Stack</span><h2 data-i="k_h"></h2></div>
   <div class="stack" id="stackBox"></div>
 </section>
 
 <!-- FIT -->
-<section id="fit" class="sec wrap">
+<section id="fit" class="sec" data-scene="fit">
   <div class="sec-h rv"><span class="eyebrow" data-i="n_fit"></span><h2 data-i="f_h"></h2><p data-i="f_p"></p></div>
   <div class="fit" id="fitBox"></div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience" class="sec" data-scene="exp">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_exp"></span><h2 data-i="e_h"></h2><p data-i="e_p"></p></div>
+  <div class="tl" id="tl"></div>
+</section>
+
 <!-- EDUCATION -->
-<section id="edu" class="sec wrap">
+<section id="edu" class="sec" data-scene="edu">
   <div class="sec-h rv"><span class="eyebrow">Education</span><h2 data-i="ed_h"></h2></div>
   <div class="edu">
     <article class="card rv"><div class="yr" data-i="ed_y"></div><h3 data-i="ed_t"></h3>
@@ -142,7 +151,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="sec wrap">
+<section id="contact" class="sec" data-scene="con">
   <div class="cta rv">
     <div class="cta-l">
       <h2 data-i="ct_h"></h2><p data-i="ct_p"></p>
@@ -156,13 +165,123 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
         <a href="cv/CV_Egi_Rahmadi_Kusuma_EN.pdf" download data-i="ct_dl_en"></a></div>
       <ul class="meta"><li>egiekusuma@gmail.com</li><li>0822 1783 1915</li><li data-i="loc"></li></ul>
     </div>
-    <div class="cta-r">
-      <img class="me" src="assets/foto.jpg" alt="" onerror="this.remove()" width="120" height="120">
-      <div class="qr"><img src="assets/qr.svg" alt="QR code egiekusuma.github.io" width="132" height="132"></div>
-      <small data-i="ct_scan"></small>
+    <div class="cta-r m-only">
+      <img class="me" src="assets/foto.jpg" alt="" onerror="this.remove()" width="110" height="110">
+      <div class="qr"><img src="assets/qr.svg" alt="QR code egiekusuma.github.io" width="120" height="120"></div>
     </div>
   </div>
 </section>
+</div>
+
+<!-- PANGGUNG VISUAL (kanan, sticky) -->
+<aside class="stage" id="stage" data-scene="hero" aria-hidden="true">
+  <div class="vis">
+
+    <div class="scene" data-s="hero">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/produksi</span></div>
+        <pre id="termBody"></pre>
+      </div>
+      <div class="chip c1"><b>−50%</b><span data-i="f_a"></span></div>
+      <div class="chip c2"><b>10+</b><span data-i="f_b"></span></div>
+      <div class="chip c3"><b>3</b><span data-i="f_c"></span></div>
+    </div>
+
+    <div class="scene" data-s="cap">
+      <svg viewBox="0 0 400 400">
+        <circle class="ring" cx="200" cy="200" r="80"/><circle class="ring" cx="200" cy="200" r="130"/><circle class="ring" cx="200" cy="200" r="175"/>
+        <g class="orbit"><circle cx="280" cy="200" r="6" fill="var(--a)"/></g><g class="orbit o2"><circle cx="200" cy="70" r="7" fill="var(--b)"/></g><g class="orbit o3"><circle cx="25" cy="200" r="5" fill="var(--c)"/></g>
+        <path class="fl" d="M200 200V82"/><path class="fl" d="M200 200L98 276"/><path class="fl" d="M200 200L302 276"/>
+        <g class="node"><rect x="140" y="52" width="120" height="36" rx="18"/><text x="200" y="75" text-anchor="middle" data-i="sc_soft"></text></g>
+        <g class="node"><rect x="28" y="262" width="140" height="36" rx="18"/><text x="98" y="285" text-anchor="middle" data-i="sc_mfg"></text></g>
+        <g class="node"><rect x="232" y="262" width="140" height="36" rx="18"/><text x="302" y="285" text-anchor="middle" data-i="sc_lead"></text></g>
+        <g class="hub"><circle cx="200" cy="200" r="38" fill="url(#hg)"/><path d="M200 178l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff"/></g>
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6aa5ff"/><stop offset="1" stop-color="#a77bff"/></linearGradient></defs>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="ai">
+      <svg viewBox="0 0 400 400">
+        <path class="fl" d="M84 86V316"/>
+        <g class="wfrow" style="--i:0"><rect x="60" y="40" width="280" height="46" rx="23"/><circle cx="84" cy="63" r="12"/><text class="nm" x="84" y="68" text-anchor="middle">1</text><text x="108" y="68" data-i="wf1"></text></g>
+        <g class="wfrow" style="--i:1"><rect x="60" y="108" width="280" height="46" rx="23"/><circle cx="84" cy="131" r="12"/><text class="nm" x="84" y="136" text-anchor="middle">2</text><text x="108" y="136" data-i="wf2"></text></g>
+        <g class="wfrow" style="--i:2"><rect x="60" y="176" width="280" height="46" rx="23"/><circle cx="84" cy="199" r="12"/><text class="nm" x="84" y="204" text-anchor="middle">3</text><text x="108" y="204" data-i="wf3"></text></g>
+        <g class="wfrow" style="--i:3"><rect x="60" y="244" width="280" height="46" rx="23"/><circle cx="84" cy="267" r="12"/><text class="nm" x="84" y="272" text-anchor="middle">4</text><text x="108" y="272" data-i="wf4"></text></g>
+        <g class="wfrow" style="--i:4"><rect x="60" y="312" width="280" height="46" rx="23"/><circle cx="84" cy="335" r="12"/><text class="nm" x="84" y="340" text-anchor="middle">5</text><text x="108" y="340" data-i="wf5"></text></g>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="imp">
+      <svg viewBox="0 0 400 400">
+        <path class="fl" d="M118 185H152"/><path class="fl" d="M248 185H282"/>
+        <g class="node box"><rect x="22" y="130" width="96" height="110" rx="14"/>
+          <g fill="var(--ink)"><rect x="42" y="150" width="20" height="20"/><rect x="78" y="150" width="20" height="20"/><rect x="42" y="190" width="20" height="20"/><rect x="72" y="186" width="8" height="8"/><rect x="86" y="198" width="12" height="12"/><rect x="68" y="204" width="8" height="8"/></g>
+          <text x="70" y="262" text-anchor="middle" data-i="sc_qr"></text></g>
+        <g class="node box"><rect x="152" y="130" width="96" height="110" rx="14"/>
+          <circle cx="200" cy="178" r="26" fill="none" stroke="var(--a)" stroke-width="2"/><ellipse cx="200" cy="178" rx="11" ry="26" fill="none" stroke="var(--a)" stroke-width="2"/><path d="M174 178h52" stroke="var(--a)" stroke-width="2"/>
+          <text x="200" y="262" text-anchor="middle" data-i="sc_web"></text></g>
+        <g class="node box"><rect x="282" y="130" width="96" height="110" rx="14"/>
+          <rect class="bar" style="--i:0" x="300" y="190" width="14" height="30" rx="3" fill="var(--c)"/><rect class="bar" style="--i:1" x="322" y="168" width="14" height="52" rx="3" fill="var(--a)"/><rect class="bar" style="--i:2" x="344" y="148" width="14" height="72" rx="3" fill="var(--b)"/>
+          <text x="330" y="262" text-anchor="middle" data-i="sc_dash"></text></g>
+        <text class="big" x="200" y="352" text-anchor="middle">−50%</text>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="exp">
+      <svg viewBox="0 0 400 400">
+        <path d="M30 330H370" stroke="var(--line2)" stroke-width="2"/>
+        <rect class="bar" style="--i:0" x="44" y="270" width="62" height="60" rx="8" fill="var(--c)"/>
+        <rect class="bar" style="--i:1" x="122" y="220" width="62" height="110" rx="8" fill="var(--a)"/>
+        <rect class="bar" style="--i:2" x="200" y="160" width="62" height="170" rx="8" fill="var(--a)"/>
+        <rect class="bar" style="--i:3" x="278" y="90" width="62" height="240" rx="8" fill="var(--b)"/>
+        <text x="75" y="356" text-anchor="middle" data-i="sc_op"></text><text x="153" y="356" text-anchor="middle" data-i="sc_fit"></text><text x="231" y="356" text-anchor="middle" data-i="sc_eng"></text><text x="309" y="356" text-anchor="middle" data-i="sc_head"></text>
+        <path class="spk" d="M309 56l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="var(--c)"/>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="stack">
+      <svg viewBox="0 0 400 400">
+        <g class="net">
+          <path class="fl" d="M200 200L200 62"/><path class="fl" d="M200 200L320 130"/><path class="fl" d="M200 200L320 270"/><path class="fl" d="M200 200L200 338"/><path class="fl" d="M200 200L80 270"/><path class="fl" d="M200 200L80 130"/>
+        </g>
+        <g class="node sm"><rect x="160" y="44" width="80" height="34" rx="17"/><text x="200" y="66" text-anchor="middle">Python</text></g>
+        <g class="node sm"><rect x="280" y="113" width="80" height="34" rx="17"/><text x="320" y="135" text-anchor="middle">FastAPI</text></g>
+        <g class="node sm"><rect x="280" y="253" width="80" height="34" rx="17"/><text x="320" y="275" text-anchor="middle">PHP</text></g>
+        <g class="node sm"><rect x="160" y="321" width="80" height="34" rx="17"/><text x="200" y="343" text-anchor="middle">SQL</text></g>
+        <g class="node sm"><rect x="40" y="253" width="80" height="34" rx="17"/><text x="80" y="275" text-anchor="middle">JavaScript</text></g>
+        <g class="node sm"><rect x="40" y="113" width="80" height="34" rx="17"/><text x="80" y="135" text-anchor="middle">Git</text></g>
+        <g class="hub"><circle cx="200" cy="200" r="42" fill="url(#hg)"/><text x="200" y="208" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:22px">AI</text></g>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="fit">
+      <svg viewBox="0 0 400 400">
+        <g class="row" style="--w:300"><text x="30" y="108" data-i="fl1"></text><rect class="tr" x="30" y="120" width="340" height="14" rx="7"/><rect class="fillb" style="--i:0;--w:320" x="30" y="120" width="320" height="14" rx="7"/></g>
+        <g class="row"><text x="30" y="178" data-i="fl2"></text><rect class="tr" x="30" y="190" width="340" height="14" rx="7"/><rect class="fillb" style="--i:1;--w:340" x="30" y="190" width="340" height="14" rx="7"/></g>
+        <g class="row"><text x="30" y="248" data-i="fl3"></text><rect class="tr" x="30" y="260" width="340" height="14" rx="7"/><rect class="fillb" style="--i:2;--w:290" x="30" y="260" width="290" height="14" rx="7"/></g>
+        <g class="row"><text x="30" y="318" data-i="fl4"></text><rect class="tr" x="30" y="330" width="340" height="14" rx="7"/><rect class="fillb" style="--i:3;--w:310" x="30" y="330" width="310" height="14" rx="7"/></g>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="edu">
+      <svg viewBox="0 0 400 400">
+        <rect class="node-r" x="60" y="70" width="280" height="260" rx="16"/>
+        <g fill="var(--card2)" stroke="var(--line2)"><rect x="90" y="100" width="64" height="50" rx="6"/><rect x="168" y="100" width="64" height="50" rx="6"/><rect x="246" y="100" width="64" height="50" rx="6"/></g>
+        <g fill="var(--a)"><rect x="112" y="118" width="20" height="14" rx="3"/><rect x="190" y="118" width="20" height="14" rx="3"/><rect x="268" y="118" width="20" height="14" rx="3"/></g>
+        <path class="fl" d="M122 150V230H200V300"/><path class="fl" d="M200 150V300"/><path class="fl" d="M278 150V230H200"/>
+        <path class="spk" d="M205 188l-14 24h12l-4 22 18-28h-12z" fill="var(--c)"/>
+      </svg>
+    </div>
+
+    <div class="scene" data-s="con">
+      <div class="portrait"><i class="ringc"></i><img src="assets/foto.jpg" alt="" onerror="this.remove()"></div>
+      <div class="qr qr-s"><img src="assets/qr.svg" alt="" width="104" height="104"></div>
+      <small class="scan" data-i="ct_scan"></small>
+    </div>
+
+  </div>
+  <p class="cap" id="cap"></p>
+</aside>
 </main>
 
 <footer class="wrap foot"><span>© 2026 Egi Rahmadi Kusuma · <span data-i="foot"></span></span><a href="#top" data-i="top"></a></footer>

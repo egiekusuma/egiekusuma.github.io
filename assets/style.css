@@ -227,3 +227,89 @@ body{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media print{.bg,.nav,.progress{display:none}.rv{opacity:1;transform:none}}
+
+/* ===== v2: layout kiri + panggung visual kanan ===== */
+.layout{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);column-gap:80px;align-items:start}
+.col{min-width:0;text-align:left}
+.hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100vh - 68px);padding:40px 0 20px;grid-template-columns:none;gap:0}
+h1{font-size:clamp(2.3rem,4vw,3.6rem);margin:22px 0}
+.hero .stats{margin-top:44px;width:100%}
+.stats div{padding:22px 10px}.stats b{font-size:clamp(1.6rem,2.6vw,2.2rem)}.stats span{font-size:.78rem;display:block;line-height:1.35}
+.sec{padding-top:96px}
+.sec-h{margin-bottom:36px}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cglow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--a) 24%,transparent),color-mix(in srgb,var(--b) 10%,transparent) 45%,transparent 70%);will-change:transform}
+body.live .cglow{opacity:1}
+@media (hover:none){.cglow{display:none}}
+
+/* bento 2 kolom */
+.bento{grid-template-columns:repeat(2,1fr)}
+.b-lg{grid-column:span 2}.b-md{grid-column:auto}
+.case{grid-template-columns:minmax(0,1fr);gap:18px;padding:26px}
+.case .n{display:none}
+.flow>div{padding:14px}.flow p{font-size:.85rem}
+.stack{grid-template-columns:1fr}.stack .card:first-child{grid-column:auto}
+.fit,.edu{grid-template-columns:1fr}
+.cta{grid-template-columns:1fr;padding:clamp(28px,4vw,48px)}
+.cta h2{font-size:clamp(2rem,4vw,3rem)}
+.m-only{display:none}
+
+/* panggung */
+.stage{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;pointer-events:none}
+.vis{position:relative;width:min(100%,470px);aspect-ratio:1/1}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transition:opacity .6s,transform .6s,visibility 0s .6s}
+.stage[data-scene=hero] [data-s=hero],.stage[data-scene=cap] [data-s=cap],.stage[data-scene=imp] [data-s=imp],.stage[data-scene=exp] [data-s=exp],.stage[data-scene=stack] [data-s=stack],.stage[data-scene=fit] [data-s=fit],.stage[data-scene=edu] [data-s=edu],.stage[data-scene=con] [data-s=con]{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
+.cap{color:var(--mute);font-size:.95rem;text-align:center;max-width:36ch;min-height:3em;margin:0}
+.scene svg{width:100%;height:auto;overflow:visible}
+.scene svg text{font:500 14px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.ring{fill:none;stroke:var(--line2);stroke-dasharray:3 8}
+.orbit{transform-origin:200px 200px;animation:spin 18s linear infinite}.o2{animation-duration:26s;animation-direction:reverse}.o3{animation-duration:36s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:5 9;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.node rect{fill:var(--bg2);stroke:var(--line2)}
+.node.box rect{rx:16}
+.node.sm text{font-size:13px}
+.node-r{fill:var(--card);stroke:var(--line2)}
+.hub{transform-box:fill-box;transform-origin:center;animation:pl 2.8s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.07)}}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow 5.5s ease-out infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes grow{0%{transform:scaleY(0)}35%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.big{font:800 46px "Plus Jakarta Sans",sans-serif!important;fill:var(--a)!important}
+.spk{transform-box:fill-box;transform-origin:center;animation:pop 2.6s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.2);opacity:1}}
+.tr{fill:var(--card2);stroke:var(--line)}
+.fillb{fill:url(#hg);transform-box:fill-box;transform-origin:0 50%;animation:fillx 5s ease-out infinite;animation-delay:calc(var(--i)*.25s)}
+@keyframes fillx{0%{transform:scaleX(0)}40%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.scene[data-s=hero]{align-items:stretch}
+.scene[data-s=hero] .term{transform:perspective(1200px) rotateY(-6deg) rotateX(2deg)}
+.portrait{position:relative;width:min(62%,280px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.portrait img{width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;position:relative}
+.ringc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));animation:spin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.qr-s{position:absolute;right:6%;bottom:12%;padding:9px}
+.scan{position:absolute;bottom:2%;color:var(--mute);font-size:.8rem}
+
+@media (max-width:980px){
+.layout{display:block}
+.stage{display:none}
+.hero{min-height:0}
+.m-only{display:grid}
+.cta-r{display:flex;gap:16px;align-items:center;margin-top:24px}
+.bento{grid-template-columns:1fr}.b-lg{grid-column:auto}
+}
+
+/* ===== v3: section AI ===== */
+.wf{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:wf}
+.wf li{display:flex;gap:18px;align-items:flex-start;padding:18px 22px}
+.wf .num{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:500 .85rem "JetBrains Mono",monospace;background:var(--g);color:#fff}
+.wf h3{margin:0 0 4px;font-size:1.05rem}.wf p{font-size:.92rem}
+.proof{display:grid;gap:12px;margin-top:22px}
+.proof .card{padding:22px 24px}.proof h3{margin:0 0 6px;font-size:1.05rem}
+.lnk{display:inline-block;margin-top:12px;color:var(--a);font-weight:600;font-size:.92rem;border-bottom:1px solid transparent}
+.lnk:hover{border-color:var(--a)}
+.stage[data-scene=ai] [data-s=ai]{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
+.wfrow rect{fill:var(--bg2);stroke:var(--line2);animation:wfl 7.5s ease-in-out infinite;animation-delay:calc(var(--i)*1.5s)}
+.wfrow circle{fill:var(--card2);stroke:var(--line2);animation:wfc 7.5s ease-in-out infinite;animation-delay:calc(var(--i)*1.5s)}
+.scene svg .wfrow .nm{font-weight:700;font-size:13px}
+@keyframes wfl{0%,100%{stroke:var(--line2)}6%,20%{stroke:var(--a);fill:color-mix(in srgb,var(--a) 12%,var(--bg2))}28%{stroke:var(--line2)}}
+@keyframes wfc{0%,100%{fill:var(--card2)}6%,20%{fill:var(--a)}28%{fill:var(--card2)}}

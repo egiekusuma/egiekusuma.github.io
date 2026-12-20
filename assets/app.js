@@ -2,7 +2,7 @@
   var root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
-  var lang = root.getAttribute('lang');
+  var lang = root.getAttribute('lang'), curScene = 'hero';
   var tick = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>';
 
   /* ---------- render konten dinamis ---------- */
@@ -54,8 +54,9 @@
     $$('[data-cv]').forEach(function (a) { a.setAttribute('href', 'cv/CV_Egi_Rahmadi_Kusuma_' + l.toUpperCase() + '.pdf'); });
     var wa = $('#waBtn'); wa.href = 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(l === 'id' ? 'Halo Egi, saya melihat website CV Anda.' : 'Hi Egi, I saw your CV website.');
     var li = $('#liBtn'); if (CFG.linkedin) { li.href = CFG.linkedin; li.hidden = false; } else li.hidden = true;
-    document.title = 'Egi Rahmadi Kusuma | Head of Engineer';
+    document.title = 'Egi Rahmadi Kusuma | AI Engineer & Vibe Coding Specialist';
     renderCases(); renderJobs(); renderStack(); renderFit();
+    if (typeof setScene === 'function') setScene(curScene);
     if (save) { try { localStorage.setItem('lang', l); } catch (e) {} startTerm(); }
   }
   $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang, true); }); });
@@ -136,5 +137,42 @@
     var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
 
-  applyLang(lang, false); startTerm();
+  
+  /* ---------- panggung visual ---------- */
+  var stage = $('#stage'), cap = $('#cap'), capKeys = { hero: 'cap_hero', ai: 'cap_ai', cap: 'cap_cap', imp: 'cap_imp', exp: 'cap_exp', stack: 'cap_stack', fit: 'cap_fit', edu: 'cap_edu', con: 'cap_con' };
+  function setScene(s) { curScene = s; stage.setAttribute('data-scene', s); cap.textContent = T[lang][capKeys[s]]; }
+  var sco = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setScene(e.target.getAttribute('data-scene')); }); }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[data-scene]').forEach(function (s) { sco.observe(s); });
+
+  /* ---------- efek cursor: partikel yang mengikuti pointer ---------- */
+  var cv = $('#fx'), cg = $('#cglow'), fx = cv.getContext('2d'), W, H, P = [], m = { x: -999, y: -999, on: false }, gl = { x: 0, y: 0 };
+  function fit() {
+    var D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; fx.setTransform(D, 0, 0, D, 0, 0);
+    var n = Math.min(W < 700 ? 40 : 110, Math.floor(W * H / 13000)); P = [];
+    for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.5 + .6 });
+  }
+  function frame() {
+    var cs = getComputedStyle(root), ca = cs.getPropertyValue('--a').trim() || '#6aa5ff', cb = cs.getPropertyValue('--b').trim() || '#a77bff';
+    fx.clearRect(0, 0, W, H);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], dx = m.x - p.x, dy = m.y - p.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (m.on && d < 260 && d > 1) { var f = (1 - d / 260) * .06; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      fx.globalAlpha = m.on && d < 220 ? .85 : .38; fx.fillStyle = ca; fx.beginPath(); fx.arc(p.x, p.y, p.r, 0, 6.283); fx.fill();
+      if (m.on && d < 170) { fx.globalAlpha = (1 - d / 170) * .5; fx.strokeStyle = cb; fx.lineWidth = .8; fx.beginPath(); fx.moveTo(m.x, m.y); fx.lineTo(p.x, p.y); fx.stroke(); }
+      for (var j = i + 1; j < P.length; j++) { var q = P[j], ex = p.x - q.x, ey = p.y - q.y, e2 = ex * ex + ey * ey; if (e2 < 8100) { fx.globalAlpha = (1 - e2 / 8100) * .16; fx.strokeStyle = ca; fx.lineWidth = .6; fx.beginPath(); fx.moveTo(p.x, p.y); fx.lineTo(q.x, q.y); fx.stroke(); } }
+    }
+    fx.globalAlpha = 1;
+    gl.x += (m.x - gl.x) * .1; gl.y += (m.y - gl.y) * .1; cg.style.transform = 'translate(' + gl.x + 'px,' + gl.y + 'px)';
+    requestAnimationFrame(frame);
+  }
+  fit(); addEventListener('resize', fit);
+  if (!RM) {
+    addEventListener('pointermove', function (e) { m.x = e.clientX; m.y = e.clientY; m.on = true; document.body.classList.add('live'); });
+    document.addEventListener('pointerleave', function () { m.on = false; document.body.classList.remove('live'); });
+    requestAnimationFrame(frame);
+  }
+
+  applyLang(lang, false); startTerm(); setScene('hero');
 })();
