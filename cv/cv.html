@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV - Egi Rahmadi Kusuma</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#e9ebf1}
+body{margin:0;font:400 9.6pt/1.45 Arial,Helvetica,"Segoe UI",sans-serif;color:#1b2033}
+.page{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:13mm 15mm 12mm;position:relative}
+@media screen{.page{margin:18px auto;box-shadow:0 8px 30px rgba(20,30,70,.15)}}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always;height:297mm;overflow:hidden}.page:last-child{page-break-after:auto}}
+:root{--a:#2457d6;--b:#6d44d8;--mute:#5b627c;--line:#dfe3ee}
+header{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;padding-bottom:11px;border-bottom:2.5px solid transparent;border-image:linear-gradient(90deg,var(--a),var(--b),#0a8aa0) 1}
+h1{margin:0;font-size:25pt;font-weight:700;line-height:1.05}
+.role{font-size:12.5pt;font-weight:600;margin-top:3px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:9px;font-size:8.8pt;color:var(--mute)}
+.ct b{color:#1b2033;font-weight:600}
+.qr{text-align:center;font-size:6.5pt;color:var(--mute);width:21mm}
+.qr img{width:20mm;height:20mm;display:block;margin:0 auto 2px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:11px 0 2px}
+.kpi div{background:#f3f5fb;border:1px solid var(--line);border-radius:7px;padding:7px 9px;text-align:center}
+.kpi b{display:block;font-size:14pt;font-weight:800;color:var(--a);line-height:1.15}
+.kpi span{font-size:7.4pt;color:var(--mute)}
+h2{font-size:9.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin:12px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+p{margin:0}
+.sum{font-size:9.7pt;color:#2a3047}
+.cc{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5px 16px}
+.cc div{padding-left:11px;position:relative;font-size:9pt}
+.cc div::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;background:var(--a);transform:rotate(45deg)}
+.cc b{font-weight:600}.cc span{color:var(--mute)}
+.job{margin-bottom:8px;break-inside:avoid}
+.jh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.jh b{font-size:10.4pt;font-weight:700}
+.jh time{font-size:8.3pt;color:var(--mute);white-space:nowrap}
+.co{font-size:9.2pt;font-weight:600;color:var(--b);margin-bottom:2px}
+.job .lead{font-size:9pt;color:#2a3047;font-style:italic;margin-bottom:2px}
+ul{margin:2px 0 0;padding:0;list-style:none}
+li{position:relative;padding-left:12px;margin:1.6px 0;font-size:9pt}
+li::before{content:"";position:absolute;left:1px;top:.55em;width:4.5px;height:4.5px;border-radius:1px;background:var(--b);transform:rotate(45deg)}
+li mark{background:none;font-weight:700;color:var(--a)}
+.sk{display:grid;grid-template-columns:30mm 1fr;gap:4px 8px;font-size:8.9pt}
+.sk b{font-weight:700}.sk span{color:#2a3047}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.edu b{font-size:9.6pt}.edu time{color:var(--mute);font-size:8.3pt}
+</style>
+</head>
+<body>
+
+<!-- HALAMAN 1 -->
+<div class="page" id="p1">
+  <header>
+    <div>
+      <h1 id="name"></h1>
+      <div class="role" id="role"></div>
+      <div class="ct" id="contact"></div>
+    </div>
+    <div class="qr"><img src="../assets/qr.svg" alt="QR"><span id="qrt"></span></div>
+  </header>
+  <div class="kpi" id="kpi"></div>
+  <h2 id="h_sum"></h2><p class="sum" id="sum"></p>
+  <h2 id="h_cc"></h2><div class="cc" id="cc"></div>
+  <h2 id="h_exp"></h2>
+  <div id="exp1"></div>
+</div>
+
+<!-- HALAMAN 2 -->
+<div class="page" id="p2">
+  <div id="exp2"></div>
+  <h2 id="h_sk"></h2><div class="sk" id="sk"></div>
+  <div class="two">
+    <div class="edu"><h2 id="h_edu"></h2><div id="edu"></div></div>
+    <div><h2 id="h_oth"></h2><ul id="oth"></ul></div>
+  </div>
+</div>
+
+<script src="../assets/i18n.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),L=q.get('lang')==='en'?'en':'id',t=T[L],$=function(i){return document.getElementById(i)};
+  document.documentElement.lang=L;
+  var X={id:{sum:"Ringkasan profil",cc:"Kompetensi utama",exp:"Pengalaman kerja",sk:"Keahlian teknis",edu:"Pendidikan & sertifikasi",oth:"Informasi tambahan",qr:"Website & portofolio",k:["Tahun pengalaman","Orang dipimpin","Waktu proses lebih singkat","Sistem internal dibangun"]},
+         en:{sum:"Professional summary",cc:"Core competencies",exp:"Work experience",sk:"Technical skills",edu:"Education & certification",oth:"Additional information",qr:"Website & portfolio",k:["Years of experience","People led","Shorter process time","Internal systems built"]}}[L];
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function mark(s){return esc(s).replace(/(hingga 50%|up to 50%)/,'<mark>$1</mark>')}
+  $('name').textContent=CFG.name; $('role').textContent=D.title[L];
+  var c=['<span><b>'+CFG.email+'</b></span>','<span>'+CFG.waShow+'</span>'];
+  if(CFG.linkedin)c.push('<span>'+CFG.linkedin.replace(/^https?:\/\/(www\.)?/,'')+'</span>');
+  c.push('<span>'+CFG.siteShow+'</span>','<span>'+CFG.loc[L]+'</span>');
+  $('contact').innerHTML=c.join('');
+  $('qrt').textContent=X.qr;
+  var kv=[['10+'],['6'],['50%'],['3']];
+  $('kpi').innerHTML=kv.map(function(k,i){return '<div><b>'+(i==2?'−':'')+k[0]+'</b><span>'+X.k[i]+'</span></div>'}).join('');
+  $('h_sum').textContent=X.sum;$('sum').textContent=D.summary[L];
+  $('h_cc').textContent=X.cc;
+  $('cc').innerHTML=D.fit.map(function(f){return '<div><b>'+esc(f.t[L])+'</b> <span>— '+esc(f.e[L])+'</span></div>'}).join('');
+  $('h_exp').textContent=X.exp;
+  function job(j){return '<div class="job"><div class="jh"><b>'+esc(j.role[L])+'</b><time>'+esc(j.per[L])+'</time></div><div class="co">'+esc(j.co)+'</div>'+
+    (j.lead?'<p class="lead">'+esc(j.lead[L])+'</p>':'')+'<ul>'+j.b[L].map(function(b){return '<li>'+mark(b)+'</li>'}).join('')+'</ul></div>'}
+  $('exp1').innerHTML=D.jobs.slice(0,3).map(job).join('');
+  $('exp2').innerHTML=D.jobs.slice(3).map(job).join('');
+  $('h_sk').textContent=X.sk;
+  $('sk').innerHTML=D.skills.map(function(s){return '<b>'+t[s.k]+'</b><span>'+s.items.map(esc).join(' · ')+'</span>'}).join('');
+  $('h_edu').textContent=X.edu;
+  $('edu').innerHTML='<div class="jh"><b>'+t.ed_t+'</b><time>'+t.ed_y+'</time></div><ul><li>'+t.ed_1+'</li><li>'+t.ed_2+'</li><li>'+t.ed_3+'</li></ul>';
+  $('h_oth').textContent=X.oth;
+  $('oth').innerHTML='<li>'+t.more_1+'</li><li>'+t.more_2+'</li><li>'+t.more_3+'</li>';
+})();
+</script>
+</body>
+</html>

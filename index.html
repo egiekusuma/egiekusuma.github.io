@@ -1,300 +1,173 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="matcha">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef3e2">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080d">
 <title>Egi Rahmadi Kusuma | Head of Engineer</title>
-<meta name="description" content="CV Egi Rahmadi Kusuma, Head of Engineer. AI dan vibe coding, otomasi, backend dan web, serta engineering manufaktur sheet metal.">
+<meta name="description" content="Egi Rahmadi Kusuma, Head of Engineer. Memimpin tim engineering dan membangun sistem produksi digital dengan kode dan AI di manufaktur sheet metal dan panel listrik.">
 <meta property="og:title" content="Egi Rahmadi Kusuma | Head of Engineer">
-<meta property="og:description" content="Head of Engineer yang membangun sistem produksi dengan kode dan AI.">
+<meta property="og:description" content="Engineer yang membangun sistem produksi dengan kode dan AI. 10+ tahun di manufaktur sheet metal dan panel listrik.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060f'/%3E%3Cpath d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%238ab4ff'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://egiekusuma.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080d'/%3E%3Cpath d='M32 9l7 16 16 7-16 7-7 16-7-16-16-7 16-7z' fill='%238ab4ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-(function(){var t=null;try{t=localStorage.getItem('theme2')}catch(e){}
-if(t!=='light'&&t!=='dark'&&t!=='matcha')t='matcha';
-document.documentElement.setAttribute('data-theme',t);
-var c={matcha:'#eef3e2',light:'#f5f7ff',dark:'#05060f'}[t],m=document.querySelector('meta[name=theme-color]');if(m)m.content=c})();
+(function(){var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+if(l!=='id'&&l!=='en')l=(navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en';
+d.setAttribute('data-theme',t);d.setAttribute('lang',l);
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#07080d':'#f6f7fb'})();
 </script>
-<style>
-:root,[data-theme=matcha]{color-scheme:light;--bg:#eef3e2;--g1:#dbe8c2;--g2:#f4ecd2;--ink:#243320;--ink2:#3a4c33;--mute:#5a6b4e;--line:rgba(70,100,40,.22);--card:rgba(251,253,244,.8);--a:#3f6a20;--b:#5d7a1c;--c:#2a6e57;--btn:#f6faea;--glow:rgba(79,125,40,.14);--nav:rgba(238,243,226,.78)}
-[data-theme=dark]{color-scheme:dark;--bg:#05060f;--g1:#14204d;--g2:#2a1a54;--ink:#eef2ff;--ink2:#cdd5ee;--mute:#9aa5c4;--line:rgba(160,180,255,.16);--card:rgba(18,22,44,.62);--a:#8ab4ff;--b:#b69cff;--c:#6ee7f9;--btn:#070a1a;--glow:rgba(138,180,255,.18);--nav:rgba(5,6,15,.6)}
-[data-theme=light]{color-scheme:light;--bg:#f5f7ff;--g1:#dfe7ff;--g2:#ece1ff;--ink:#10172e;--ink2:#2a3355;--mute:#4f5b7c;--line:rgba(40,60,140,.16);--card:rgba(255,255,255,.8);--a:#2f5fe0;--b:#7a4de0;--c:#07758c;--btn:#fff;--glow:rgba(47,95,224,.1);--nav:rgba(245,247,255,.7)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1100px 650px at 10% -10%,var(--g1) 0,transparent 60%),radial-gradient(900px 600px at 100% 5%,var(--g2) 0,transparent 55%),var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden;text-align:left;transition:background-color .4s,color .3s}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
-body.live .glow{opacity:1}
-nav,.layout,footer{position:relative;z-index:2}
-h1,h2,h3{font-family:Sora,"Segoe UI",sans-serif;margin:0;line-height:1.12}
-a{color:var(--a)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:var(--nav);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
-nav .in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:22px;min-height:60px}
-nav b{font:700 1rem Sora,sans-serif;letter-spacing:.02em;margin-right:auto}
-nav .lk{display:flex;gap:22px}
-nav .lk a{color:var(--mute);text-decoration:none;font-size:.92rem;transition:color .2s}
-nav .lk a:hover{color:var(--ink)}
-.sw{display:flex;gap:2px}
-.sw button{width:36px;height:36px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
-.sw i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);transition:transform .2s,box-shadow .2s}
-.sw button:hover i{transform:scale(1.12)}
-.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a)}
-.sw .m i{background:linear-gradient(135deg,#9bb94a,#3f6a20)}
-.sw .l i{background:#fff;border-color:#9aa5c4}
-.sw .d i{background:#0f1830;border-color:#46567f}
-.layout{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,620px) 1fr;column-gap:72px}
-.stage{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none}
-.stage svg{width:min(100%,430px);height:auto;overflow:visible}
-.cap{color:var(--mute);font-size:.95rem;text-align:center;max-width:34ch;min-height:3.2em;margin:0}
-.sc{opacity:0;transition:opacity .6s}
-[data-scene=hero] .s-hero,[data-scene=ai] .s-ai,[data-scene=web] .s-web,[data-scene=exp] .s-exp,[data-scene=cad] .s-cad{opacity:1}
-.stage text{font-family:"DM Sans",sans-serif;font-size:13px;fill:var(--ink)}
-.stage .ring{fill:none;stroke:var(--line);stroke-dasharray:3 7}
-.orb{transform-origin:200px 200px;animation:spin 16s linear infinite}
-.o2{animation-duration:23s;animation-direction:reverse}.o3{animation-duration:31s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.big{animation:fl 5s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-12px)}}
-.ln{transform-box:fill-box;transform-origin:0 50%;animation:ty 6s ease-in-out infinite;animation-delay:calc(var(--i)*.45s)}
-@keyframes ty{0%,6%{transform:scaleX(0)}30%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-.sp{transform-box:fill-box;transform-origin:center;animation:pop 3s ease-in-out infinite}
-@keyframes pop{0%,100%{transform:scale(.5) rotate(0);opacity:.4}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
-.fl{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:5 9;animation:dash 1.6s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-28}}
-.nd{fill:var(--card);stroke:var(--line)}
-.hub{transform-box:fill-box;transform-origin:center;animation:pl 2.6s ease-in-out infinite}
-@keyframes pl{50%{transform:scale(1.07)}}
-.bar{transform-box:fill-box;transform-origin:50% 100%;animation:gr 5.5s ease-out infinite;animation-delay:calc(var(--i)*.3s)}
-@keyframes gr{0%{transform:scaleY(0)}35%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
-.cut{fill:none;stroke:var(--c);stroke-width:3;stroke-dasharray:1;animation:ct 6s ease-in-out infinite}
-@keyframes ct{0%{stroke-dashoffset:1}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
-section,header.hero{padding:64px 0 8px;scroll-margin-top:60px}
-header.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;padding-top:40px}
-.eyebrow{display:inline-flex;gap:10px;align-items:center;color:var(--c);font-size:.88rem;letter-spacing:.14em;text-transform:uppercase}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--c)}
-.hero h1{font-size:clamp(2.3rem,6.4vw,4.6rem);font-weight:800;letter-spacing:-.03em;margin:16px 0 10px;background:linear-gradient(100deg,var(--ink) 0,var(--a) 40%,var(--b) 75%,var(--c) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s ease-in-out infinite alternate}
-@keyframes flow{to{background-position:100% 0}}
-.role{font:500 clamp(1.2rem,2.6vw,1.6rem) Sora,sans-serif}
-.hero p{max-width:54ch;color:var(--mute);font-size:1.1rem;margin:18px 0 22px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
-.facts span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.88rem;color:var(--ink2)}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:500;transition:transform .2s,box-shadow .2s}
-.btn.p{background:linear-gradient(100deg,var(--a),var(--b));color:var(--btn)}
-.btn.p:hover{transform:translateY(-3px);box-shadow:0 10px 32px var(--glow)}
-.btn.g{border:1px solid var(--line);color:var(--ink)}
-.btn.g:hover{border-color:var(--a);transform:translateY(-3px)}
-h2{font-size:clamp(1.8rem,3.6vw,2.4rem);font-weight:700;margin-bottom:22px;letter-spacing:-.02em}
-h2 small{display:block;font:500 .82rem "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
-.card{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0),var(--glow),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{border-color:var(--a);transform:translateY(-4px)}
-.card:hover::before{opacity:1}
-.feat{padding:28px;margin-bottom:18px}
-.feat h3{font-size:1.4rem;margin-bottom:6px}
-.feat p{margin:0 0 16px;color:var(--mute);font-size:.98rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{padding:6px 13px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;color:var(--ink2);transition:border-color .2s,color .2s,transform .2s}
-.tags span:hover{border-color:var(--a);color:var(--a);transform:translateY(-2px)}
-.feat.top{border-color:color-mix(in srgb,var(--a) 45%,transparent)}
-.tl{position:relative;display:grid;gap:18px;padding-left:26px}
-.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--a),var(--b),transparent)}
-.job{padding:22px 24px}
-.job::after{content:"";position:absolute;left:-26px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a);box-shadow:0 0 12px var(--a)}
-.job.now::after{background:var(--c);border-color:var(--c)}
-.job h3{font-size:1.25rem}
-.job .co{color:var(--a);font-weight:500;margin:4px 0}
-.job time{display:block;color:var(--mute);font-size:.88rem;margin-bottom:8px}
-.job p{margin:6px 0 0;color:var(--ink2)}
-.job ul{margin:10px 0 0;padding-left:1.1em;color:var(--ink2)}
-.job li{margin:5px 0}.job li::marker{color:var(--b)}
-.hl{color:var(--c);font-weight:500}
-.edu{padding:24px}.edu p{margin:6px 0;color:var(--ink2)}
-.contact{padding:32px}.contact p{color:var(--mute);margin:10px 0 20px}
-footer{max-width:1240px;margin:0 auto;padding:48px 28px 40px;color:var(--mute);font-size:.88rem}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
-.rv.on{opacity:1;transform:none}
-.note{display:none}
-@media (hover:none){.glow{display:none}}
-@media (max-width:960px){
-.layout{grid-template-columns:minmax(0,1fr);padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-.stage{display:none}
-nav .in{padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));flex-wrap:wrap;gap:0 10px;min-height:56px}
-nav b{line-height:56px}
-nav .lk{order:3;width:100%;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
-nav .lk::-webkit-scrollbar{display:none}
-nav .lk a{white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);font-size:.88rem}
-section,header.hero{scroll-margin-top:112px;padding-top:44px}
-header.hero{min-height:0;padding:28px 0 8px}
-.hero p{font-size:1.02rem}
-.btns .btn{flex:1 1 140px;text-align:center}
-.feat{padding:22px}
-.job{padding:18px}
-.tl{padding-left:20px}.job::after{left:-20px}
-.card:hover{transform:none}
-.note{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;background:var(--card);font-size:.88rem;line-height:1.5;color:var(--ink2);position:relative;z-index:2}
-.note button{flex:none;border:0;background:none;color:var(--mute);font-size:1.4rem;line-height:1;padding:4px 10px;margin:-8px -10px 0 0;cursor:pointer}
-.contact a.btn{display:block;text-align:center;overflow-wrap:anywhere}
-}
-@media (max-width:420px){body{font-size:16px}.facts span{font-size:.82rem}.tags span{font-size:.85rem}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
-<nav><div class="in"><b>EGI R. KUSUMA</b>
-<div class="lk"><a href="#ai">AI &amp; Coding</a><a href="#web">Backend</a><a href="#pengalaman">Pengalaman</a><a href="#desain">Desain</a><a href="#kontak">Kontak</a></div>
-<div class="sw" role="group" aria-label="Pilih tema"><button class="m" data-t="matcha" aria-label="Tema matcha" title="Matcha"><i></i></button><button class="l" data-t="light" aria-label="Tema terang" title="Terang"><i></i></button><button class="d" data-t="dark" aria-label="Tema gelap" title="Gelap"><i></i></button></div></div></nav>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="grid"></div></div>
+<div class="progress" id="prog"></div>
 
-<div class="layout" id="top">
-<div class="col">
-<div class="note" id="note" role="note"><span><b>Info:</b> website ini paling optimal dilihat di <b>mode desktop</b> (laptop atau PC) karena ada panel animasi di sisi kanan. Di HP, aktifkan &ldquo;Situs desktop&rdquo; di menu browser untuk tampilan penuh.</span><button id="nx" aria-label="Tutup info">&times;</button></div>
-
-<header class="hero" data-scene="hero" data-cap="Selamat datang. Gulir ke bawah untuk menjelajah.">
-<span class="eyebrow">Engineering Leader</span>
-<h1>Egi Rahmadi Kusuma</h1>
-<div class="role">Head of Engineer, PT Sahabat Metal Solusi</div>
-<p>Saya membangun sistem produksi dengan kode dan AI: dari dashboard, kanban QR, sampai aplikasi nesting, di atas fondasi lebih dari 10 tahun engineering manufaktur.</p>
-<div class="facts"><span>10+ tahun pengalaman</span><span>Memimpin 6 orang</span><span>Waktu proses turun hingga 50%</span></div>
-<div class="btns"><a class="btn p" href="#ai">Lihat skill</a><a class="btn g" href="#kontak">Hubungi saya</a></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Egi Rahmadi Kusuma"><svg viewBox="0 0 64 64" width="26" height="26"><path d="M32 6l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6aa5ff"/><stop offset="1" stop-color="#a77bff"/></linearGradient></defs></svg><span>Egi R. Kusuma</span></a>
+    <nav class="links" id="links" aria-label="Menu utama">
+      <a href="#capabilities" data-i="n_cap"></a><a href="#impact" data-i="n_imp"></a><a href="#experience" data-i="n_exp"></a><a href="#fit" data-i="n_fit"></a><a href="#contact" data-i="n_con"></a>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div>
+      <button class="icon" id="themeBtn" aria-label="Ganti tema / Toggle theme"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn sm p dl" href="cv/CV_Egi_Rahmadi_Kusuma_ID.pdf" data-cv download><span data-i="n_cv"></span></a>
+      <button class="icon burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
 </header>
 
-<section id="ai" data-scene="ai" data-cap="Prompt menjadi kode: AI agent mempercepat proses membangun.">
-<h2 class="rv"><small>Skill utama 01</small>AI &amp; Vibe Coding Stack</h2>
-<div class="card feat top rv"><p>Memakai AI coding agent sebagai partner pengembangan, dari ide sampai aplikasi yang berjalan.</p>
-<div class="tags"><span>AI-Assisted Development (Vibe Coding)</span><span>Antigravity IDE</span><span>Claude Code</span><span>OpenAI Codex</span><span>Prompt Engineering</span><span>Workflow Orchestration</span></div></div>
+<main id="top">
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-l">
+    <span class="badge"><i class="pulse"></i><span data-i="h_badge"></span></span>
+    <h1><span data-i="h_t1"></span><br><span class="grad" data-i="h_t2"></span> <span data-i="h_t3"></span></h1>
+    <p class="lead" data-i="h_sub"></p>
+    <div class="btns">
+      <a class="btn p" href="cv/CV_Egi_Rahmadi_Kusuma_ID.pdf" data-cv download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span data-i="h_cta1"></span></a>
+      <a class="btn g" href="#contact" data-i="h_cta2"></a>
+      <a class="btn t" href="#impact"><span data-i="h_cta3"></span> &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <div class="term" id="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>~/produksi</span></div>
+      <pre id="termBody"></pre>
+    </div>
+    <div class="chip c1"><b>−50%</b><span data-i="f_a"></span></div>
+    <div class="chip c2"><b>6</b><span data-i="f_b"></span></div>
+    <div class="chip c3"><b>3</b><span data-i="f_c"></span></div>
+  </div>
 </section>
 
-<section id="web" data-scene="web" data-cap="Data mengalir antara Sheets, API, database, dan web.">
-<h2 class="rv"><small>Skill utama 02</small>Automation, Backend &amp; Web</h2>
-<div class="card feat top rv"><p>Membangun sistem internal berbasis web, integrasi data, dan otomasi proses produksi.</p>
-<div class="tags"><span>Python</span><span>FastAPI</span><span>PHP</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL (MySQL &amp; MS SQL Server)</span><span>Google Apps Script</span><span>REST/COM API Integration</span><span>Git &amp; GitHub Pages</span></div></div>
+<!-- STATS -->
+<section class="stats wrap rv">
+  <div><b data-count="10" data-suf="+">0</b><span data-i="s1"></span></div>
+  <div><b data-count="6">0</b><span data-i="s2"></span></div>
+  <div><b data-count="50" data-pre="−" data-suf="%">0</b><span data-i="s3"></span></div>
+  <div><b data-count="8">0</b><span data-i="s4"></span></div>
 </section>
 
-<section id="pengalaman" data-scene="exp" data-cap="Karier naik dari operator, engineer, sampai Head of Engineer.">
-<h2 class="rv"><small>Perjalanan karier</small>Pengalaman</h2>
-<div class="tl">
-<article class="card job now rv"><time>29 Des 2023 sampai sekarang</time><h3>Head of Engineer</h3><div class="co">PT Sahabat Metal Solusi</div>
-<p>Memimpin 6 orang: 2 Mechanical Engineer, 2 Programmer Punching, dan 2 Programmer Laser. Key person yang menjaga alur dari desain sampai produksi.</p>
-<ul>
-<li>Memastikan semua project selesai sesuai due date customer dan alur divisi Engineering tepat waktu.</li>
-<li>Menyeleksi dan menguji teknis kandidat karyawan baru, serta melatih karyawan baru di posisi strategis, terutama permesinan.</li>
-<li>Membangun sistem manajemen produksi internal berbasis web (PHP, server lokal) dengan fungsi setara ERP.</li>
-<li>Membuat dashboard produksi dan kanban berbasis QR code yang dipantau lewat web. Hasilnya <span class="hl">waktu proses terpangkas hingga 50%</span> dengan data produksi yang terukur penuh.</li>
-<li>Membuat aplikasi nesting mandiri sehingga perusahaan tidak perlu berlangganan software nesting dan program mesin lebih efisien.</li>
-<li>Berperan dalam masuknya banyak customer baru yang kini berjalan lancar.</li>
-</ul></article>
-<article class="card job rv"><time>Feb sampai Des 2020 dan Sep 2021 sampai Des 2023</time><h3>Staff Engineering</h3><div class="co">PT Metaplas Citra Cemerlang</div>
-<ul><li>Merancang panel box dan produk sejenis dengan Autodesk Inventor untuk diproses produksi.</li>
-<li>Membuat desain 3D untuk persetujuan customer, serta gambar pecahan dan pembentangan sheet metal di AutoCAD.</li>
-<li>Memastikan produksi sesuai desain awal, memverifikasi toleransi, dan menjalankan tindakan korektif dan preventif.</li></ul></article>
-<article class="card job rv"><time>21 Des 2020 sampai 13 Agu 2021</time><h3>Staff Engineering</h3><div class="co">PT Menara Cipta Metalindo</div>
-<ul><li>Memimpin trial produksi barang baru dan memverifikasi hasilnya bersama customer.</li>
-<li>Mendesain dengan ZWCAD, membuat gambar pecahan, dan menyusun dokumen Hatsumono untuk customer alat berat Jepang.</li>
-<li>Mengatur flow proses dan kanban barang baru, nesting part untuk fiber laser, serta menghitung kebutuhan material.</li>
-<li>Mengawasi machining di mesin Fanuc, Brother, Yaskawa, dan Mitsubishi.</li></ul></article>
-<article class="card job rv"><time>Agu 2016 sampai Feb 2018 dan Agu 2018 sampai Agu 2019</time><h3>Electric Fitter (Wiring)</h3><div class="co">PT Tamco Indonesia</div>
-<ul><li>Merakit dan wiring panel sampai siap uji: MV dan LV Switchgear, Distribution Board, MV Capacitor Bank, PLC, LV CCU, Incomer, dan MCC.</li>
-<li>Menjaga kualitas, keselamatan kerja, dan kesesuaian dengan SOP.</li></ul></article>
-<article class="card job rv"><time>2010 sampai 2016</time><h3>Pengalaman awal</h3><div class="co">Produksi, IT support, dan kelistrikan</div>
-<ul><li>PT Samjin, Assembly Operator (2016): suplai material PCB dan stok yang sinkron dengan SAP.</li>
-<li>PT Shin Heung Indonesia, Operator Delivery (2013 sampai 2015): invoice dan dukungan IT.</li>
-<li>PT Schneider Electric, magang wiring panel LV (2012). PT Glopack Indonesia, QC Production (PKL, 2010 sampai 2011).</li></ul></article>
-</div>
+<!-- CAPABILITIES -->
+<section id="capabilities" class="sec wrap">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_cap"></span><h2 data-i="c_h"></h2><p data-i="c_p"></p></div>
+  <div class="bento">
+    <article class="card b-lg rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+      <h3 data-i="c1_t"></h3><p data-i="c1_d"></p>
+      <ul class="tags"><li data-i="c1_a"></li><li data-i="c1_b"></li><li data-i="c1_c"></li></ul>
+    </article>
+    <article class="card b-md rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3 data-i="c2_t"></h3><p data-i="c2_d"></p>
+      <div class="mini-chart"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:92%"></i></div>
+    </article>
+    <article class="card b-md rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+      <h3 data-i="c3_t"></h3><p data-i="c3_d"></p>
+      <ul class="tags"><li>Claude Code</li><li>Antigravity</li><li>Codex</li></ul>
+    </article>
+    <article class="card b-md rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></div>
+      <h3 data-i="c4_t"></h3><p data-i="c4_d"></p>
+      <ul class="tags"><li>Inventor</li><li>AutoCAD</li><li>CypCut</li></ul>
+    </article>
+    <article class="card b-md rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg></div>
+      <h3 data-i="c5_t"></h3><p data-i="c5_d"></p>
+      <ul class="tags"><li>MV/LV</li><li>PLC</li><li>MCC</li></ul>
+    </article>
+  </div>
 </section>
 
-<section id="desain" data-scene="cad" data-cap="Desain 3D, lalu dipotong presisi oleh mesin laser.">
-<h2 class="rv"><small>Fondasi engineering</small>Desain, Produksi &amp; Kelistrikan</h2>
-<div class="card feat rv"><p>Dasar teknik yang menjadi pijakan semua sistem digital di atas.</p>
-<div class="tags"><span>Autodesk Inventor</span><span>SolidWorks</span><span>AutoCAD</span><span>ZWCAD</span><span>CypCut</span><span>Nesting</span><span>Programming Punching &amp; Laser</span><span>Pengawasan Machining CNC</span><span>Wiring Panel MV, LV &amp; PLC</span><span>Alat Ukur &amp; Toleransi</span><span>Kepemimpinan Tim</span></div></div>
+<!-- IMPACT -->
+<section id="impact" class="sec wrap">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_imp"></span><h2 data-i="i_h"></h2><p data-i="i_p"></p></div>
+  <div class="cases" id="cases"></div>
 </section>
 
-<section id="pendidikan" data-scene="hero" data-cap="Fondasi kelistrikan dari SMK Teknik Listrik.">
-<h2 class="rv"><small>Latar belakang</small>Pendidikan</h2>
-<div class="card edu rv"><h3>SMK Citra Mutiara, Teknik Listrik</h3><p>2009 sampai 2012</p><p>Sertifikat Kompetensi pemasangan panel kontrol motor listrik 3 fasa, nilai 8,82 (2012). Juara 3 Lomba Wiring Diagram dan Instalasi PT Schneider.</p></div>
+<!-- EXPERIENCE -->
+<section id="experience" class="sec wrap">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_exp"></span><h2 data-i="e_h"></h2><p data-i="e_p"></p></div>
+  <div class="tl" id="tl"></div>
 </section>
 
-<section id="kontak" data-scene="hero" data-cap="Mari terhubung.">
-<div class="card contact rv"><h3>Mari terhubung</h3><p>Terbuka untuk diskusi soal engineering, otomasi produksi, dan kolaborasi.</p><a class="btn p" href="mailto:egiekusuma@gmail.com">egiekusuma@gmail.com</a></div>
+<!-- STACK -->
+<section id="stack" class="sec wrap">
+  <div class="sec-h rv"><span class="eyebrow">Stack</span><h2 data-i="k_h"></h2></div>
+  <div class="stack" id="stackBox"></div>
 </section>
-</div>
 
-<aside class="stage" id="stage" data-scene="hero" aria-hidden="true">
-<svg viewBox="0 0 400 400">
-<g class="sc s-hero"><circle class="ring" cx="200" cy="200" r="70"/><circle class="ring" cx="200" cy="200" r="115"/><circle class="ring" cx="200" cy="200" r="160"/>
-<g class="orb"><circle cx="270" cy="200" r="7" fill="var(--a)"/></g><g class="orb o2"><circle cx="200" cy="85" r="9" fill="var(--b)"/></g><g class="orb o3"><circle cx="40" cy="200" r="6" fill="var(--c)"/></g>
-<path class="big" d="M200 140L214 186 260 200 214 214 200 260 186 214 140 200 186 186Z" fill="var(--a)"/></g>
-<g class="sc s-ai"><rect x="40" y="70" width="320" height="240" rx="16" class="nd"/><circle cx="62" cy="92" r="4" fill="var(--b)"/><circle cx="78" cy="92" r="4" fill="var(--a)"/><circle cx="94" cy="92" r="4" fill="var(--c)"/>
-<rect x="60" y="112" width="215" height="30" rx="15" fill="var(--a)" opacity=".2"/><text x="76" y="132">&gt; buat dashboard produksi</text>
-<rect class="ln" style="--i:0" x="60" y="164" width="230" height="10" rx="5" fill="var(--b)"/><rect class="ln" style="--i:1" x="80" y="188" width="180" height="10" rx="5" fill="var(--a)"/><rect class="ln" style="--i:2" x="80" y="212" width="240" height="10" rx="5" fill="var(--c)"/><rect class="ln" style="--i:3" x="80" y="236" width="150" height="10" rx="5" fill="var(--b)"/><rect class="ln" style="--i:4" x="60" y="260" width="200" height="10" rx="5" fill="var(--a)"/>
-<path class="sp" d="M335 262L340 278 356 283 340 288 335 304 330 288 314 283 330 278Z" fill="var(--c)"/></g>
-<g class="sc s-web"><path class="fl" d="M200 200L90 100"/><path class="fl" d="M200 200L310 100"/><path class="fl" d="M200 200L90 300"/><path class="fl" d="M200 200L310 300"/>
-<rect class="nd" x="35" y="80" width="110" height="40" rx="12"/><text x="90" y="105" text-anchor="middle">SQL</text>
-<rect class="nd" x="255" y="80" width="110" height="40" rx="12"/><text x="310" y="105" text-anchor="middle">Apps Script</text>
-<rect class="nd" x="35" y="280" width="110" height="40" rx="12"/><text x="90" y="305" text-anchor="middle">PHP + Web</text>
-<rect class="nd" x="255" y="280" width="110" height="40" rx="12"/><text x="310" y="305" text-anchor="middle">GitHub Pages</text>
-<rect class="hub" x="145" y="175" width="110" height="50" rx="14" fill="var(--a)"/><text x="200" y="205" text-anchor="middle" style="fill:var(--btn);font-weight:500">FastAPI</text></g>
-<g class="sc s-exp"><path d="M50 340H350" stroke="var(--line)" stroke-width="2"/>
-<rect class="bar" style="--i:0" x="70" y="290" width="40" height="50" rx="6" fill="var(--c)"/><rect class="bar" style="--i:1" x="130" y="250" width="40" height="90" rx="6" fill="var(--a)"/><rect class="bar" style="--i:2" x="190" y="210" width="40" height="130" rx="6" fill="var(--a)"/><rect class="bar" style="--i:3" x="250" y="170" width="40" height="170" rx="6" fill="var(--b)"/><rect class="bar" style="--i:4" x="310" y="120" width="40" height="220" rx="6" fill="var(--b)"/>
-<path class="big" d="M330 70L336 90 356 96 336 102 330 122 324 102 304 96 324 90Z" fill="var(--c)"/>
-<text x="50" y="368">Operator, Engineer, Head of Engineer</text></g>
-<g class="sc s-cad"><rect x="60" y="80" width="280" height="240" rx="10" class="nd"/>
-<path class="cut" pathLength="1" d="M120 140h160a16 16 0 0 1 16 16v88a16 16 0 0 1-16 16H120a16 16 0 0 1-16-16v-88a16 16 0 0 1 16-16z"/><circle class="cut" pathLength="1" cx="150" cy="200" r="22"/><circle class="cut" pathLength="1" cx="250" cy="200" r="22"/>
-<text x="60" y="348">Sheet metal, laser cutting, nesting</text></g>
-</svg>
-<p class="cap" id="cap">Selamat datang. Gulir ke bawah untuk menjelajah.</p>
-</aside>
-</div>
-<footer>© 2026 Egi Rahmadi Kusuma · Tampilan paling optimal di mode desktop.</footer>
+<!-- FIT -->
+<section id="fit" class="sec wrap">
+  <div class="sec-h rv"><span class="eyebrow" data-i="n_fit"></span><h2 data-i="f_h"></h2><p data-i="f_p"></p></div>
+  <div class="fit" id="fitBox"></div>
+</section>
 
-<script>
-(function(){
-var root=document.documentElement,cv=document.getElementById('sky'),x=cv.getContext('2d'),glow=document.querySelector('.glow');
-var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var W,H,S=[],SP=[],m={x:-999,y:-999,on:false},g={x:0,y:0},last={x:0,y:0};
-function T(){return root.getAttribute('data-theme')||'matcha'}function L(){return T()!=='dark'}
-function size(){var D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);
-var n=Math.min(W<700?70:170,Math.floor(W*H/(W<700?11000:8500)));S=[];for(var i=0;i<n;i++){var q=Math.random();S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,p:Math.random()*6.28,h:q<.65?215:q<.85?265:185})}}
-function col(h,a){var mt=T()==='matcha';if(mt)h=70+(h-185)*.8;return 'hsla('+h+','+(mt?55:100)+'%,'+(mt?36:L()?45:80)+'%,'+Math.min(a*(L()?1.15:1),1)+')'}
-function star(px,py,r,a,h){x.fillStyle=col(h,a);x.beginPath();for(var i=0;i<8;i++){var rr=i%2?r*.25:r,an=i*Math.PI/4;x.lineTo(px+Math.cos(an)*rr,py+Math.sin(an)*rr)}x.closePath();x.fill()}
-function spawn(px,py){for(var i=0;i<2;i++)SP.push({x:px+(Math.random()-.5)*10,y:py+(Math.random()-.5)*10,vx:(Math.random()-.5)*.8,vy:-(Math.random()*.9+.4),r:Math.random()*6+3,l:1,h:[200,230,265,185][Math.floor(Math.random()*4)]})}
-function paint(t,live){x.clearRect(0,0,W,H);x.globalCompositeOperation=L()?'source-over':'lighter';
-for(var i=0;i<S.length;i++){var s=S[i],a=.28+.3*Math.sin(t/900+s.p);
-if(live){s.x+=s.vx;s.y+=s.vy;if(s.x<0)s.x=W;if(s.x>W)s.x=0;if(s.y<0)s.y=H;if(s.y>H)s.y=0;
-var dx=s.x-m.x,dy=s.y-m.y,d=Math.sqrt(dx*dx+dy*dy);
-if(m.on&&d<160&&d>0){var f=1-d/160;s.x+=dx/d*f*2.4;s.y+=dy/d*f*2.4;a+=f*.55;if(d<130){x.strokeStyle=(T()==='matcha'?'rgba(63,106,32,':L()?'rgba(47,95,224,':'rgba(138,180,255,')+(f*.35)+')';x.lineWidth=.7;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(s.x,s.y);x.stroke()}}}
-x.fillStyle=col(s.h,a);x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
-for(var j=SP.length-1;j>=0;j--){var p=SP[j];p.x+=p.vx;p.y+=p.vy;p.vy-=.006;p.l-=.017;if(p.l<=0){SP.splice(j,1);continue}star(p.x,p.y,p.r*p.l+1,p.l*.9,p.h)}
-x.globalCompositeOperation='source-over'}
-function tick(t){paint(t,true);g.x+=(m.x-g.x)*.12;g.y+=(m.y-g.y)*.12;glow.style.transform='translate('+g.x+'px,'+g.y+'px)';requestAnimationFrame(tick)}
-size();addEventListener('resize',function(){size();if(RM)paint(0,false)});
-if(!RM){
-addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;m.on=true;document.body.classList.add('live');var dx=m.x-last.x,dy=m.y-last.y;if(dx*dx+dy*dy>150){spawn(m.x,m.y);last.x=m.x;last.y=m.y}});
-document.addEventListener('pointerleave',function(){m.on=false;document.body.classList.remove('live')});
-addEventListener('pointerup',function(e){if(e.pointerType==='touch'){m.on=false;document.body.classList.remove('live')}});
-addEventListener('pointerdown',function(e){for(var i=0;i<14;i++)spawn(e.clientX,e.clientY)});
-requestAnimationFrame(tick)}else paint(0,false);
-var cols={matcha:'#eef3e2',light:'#f5f7ff',dark:'#05060f'},tm=document.querySelector('meta[name=theme-color]'),sw=document.querySelectorAll('.sw button');
-function setT(t,save){root.setAttribute('data-theme',t);if(tm)tm.content=cols[t];sw.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t)});if(save){try{localStorage.setItem('theme2',t)}catch(e){}}if(RM)paint(0,false)}
-sw.forEach(function(b){b.addEventListener('click',function(){setT(b.getAttribute('data-t'),true)})});
-setT(T(),false);
-var nt=document.getElementById('note'),nx=document.getElementById('nx');
-try{if(localStorage.getItem('note2'))nt.style.display='none'}catch(e){}
-nx.addEventListener('click',function(){nt.style.display='none';try{localStorage.setItem('note2','1')}catch(e){}});
-document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card');if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-var st=document.getElementById('stage'),cap=document.getElementById('cap');
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){st.setAttribute('data-scene',e.target.getAttribute('data-scene'));cap.textContent=e.target.getAttribute('data-cap')}})},{rootMargin:'-50% 0px -50% 0px'});
-document.querySelectorAll('[data-scene]').forEach(function(el){if(el!==st)so.observe(el)});
-})();
-</script>
+<!-- EDUCATION -->
+<section id="edu" class="sec wrap">
+  <div class="sec-h rv"><span class="eyebrow">Education</span><h2 data-i="ed_h"></h2></div>
+  <div class="edu">
+    <article class="card rv"><div class="yr" data-i="ed_y"></div><h3 data-i="ed_t"></h3>
+      <ul><li data-i="ed_1"></li><li data-i="ed_2"></li><li data-i="ed_3"></li></ul></article>
+    <article class="card rv"><h3 data-i="more_h"></h3><ul><li data-i="more_1"></li><li data-i="more_2"></li><li data-i="more_3"></li></ul></article>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec wrap">
+  <div class="cta rv">
+    <div class="cta-l">
+      <h2 data-i="ct_h"></h2><p data-i="ct_p"></p>
+      <div class="btns">
+        <a class="btn p" href="mailto:egiekusuma@gmail.com"><span data-i="ct_mail"></span></a>
+        <a class="btn g" id="waBtn" href="#" target="_blank" rel="noopener"><span data-i="ct_wa"></span></a>
+        <a class="btn g" id="liBtn" href="#" target="_blank" rel="noopener" hidden><span data-i="ct_li"></span></a>
+      </div>
+      <div class="dls"><span data-i="ct_dl"></span>
+        <a href="cv/CV_Egi_Rahmadi_Kusuma_ID.pdf" download data-i="ct_dl_id"></a>
+        <a href="cv/CV_Egi_Rahmadi_Kusuma_EN.pdf" download data-i="ct_dl_en"></a></div>
+      <ul class="meta"><li>egiekusuma@gmail.com</li><li>0822 1783 1915</li><li data-i="loc"></li></ul>
+    </div>
+    <div class="cta-r">
+      <img class="me" src="assets/foto.jpg" alt="" onerror="this.remove()" width="120" height="120">
+      <div class="qr"><img src="assets/qr.svg" alt="QR code egiekusuma.github.io" width="132" height="132"></div>
+      <small data-i="ct_scan"></small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot"><span>© 2026 Egi Rahmadi Kusuma · <span data-i="foot"></span></span><a href="#top" data-i="top"></a></footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
