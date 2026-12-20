@@ -4,7 +4,7 @@ window.CFG = {
   "email": "egiekusuma@gmail.com",
   "wa": "6282217831915",
   "waShow": "0822 1783 1915",
-  "fx": "grid",
+  "fx": "blueprint",
   "linkedin": "https://www.linkedin.com/in/egiekusuma/",
   "site": "https://egiekusuma.github.io",
   "siteShow": "egiekusuma.github.io",
